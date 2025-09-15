@@ -1,0 +1,14 @@
+<div class="p-4">
+  <h2 class="text-xl font-bold mb-2">Upload Excel-fil med antal ansøgninger</h2>
+  <input type="file" (change)="onFileChange($event)" accept=".xlsx, .xls" />
+
+  <div class="mt-6">
+    <div style="display: block;">
+      <canvas baseChart
+        [data]="chartData"
+        [options]="chartOptions"
+        [type]="'bar'">
+      </canvas>
+    </div>
+  </div>
+</div>
