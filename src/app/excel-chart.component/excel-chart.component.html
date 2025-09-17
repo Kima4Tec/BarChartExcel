@@ -1,13 +1,35 @@
 <div class="p-4">
-  <h2 class="text-xl font-bold mb-2">Upload Excel-fil med antal ansøgninger</h2>
-  <input type="file" (change)="onFileChange($event)" accept=".xlsx, .xls" />
+  <h2 class="text-6xl font-bold mb-6 text-center">Upload Excel-fil med antal ansøgninger</h2>
 
-  <div class="mt-6">
-    <div style="display: block;">
+  <!-- Checkbokse for aftaler -->
+  <div class="flex gap-4 mb-4 justify-center">
+    <label *ngFor="let agreement of agreements" class="flex items-center gap-1">
+      <input type="checkbox" [(ngModel)]="agreement.selected" (change)="filterData()" />
+      {{ agreement.name }}
+    </label>
+  </div>
+
+  <!-- skjult file input -->
+  <input id="fileUpload" type="file" (change)="onFileChange($event)" accept=".xlsx, .xls" class="hidden" />
+
+  <!-- label som knap -->
+  <label for="fileUpload"
+    class="cursor-pointer bg-blue-600 text-white px-4 py-2 rounded-lg shadow hover:bg-blue-700">
+    Upload Excel-fil
+  </label>
+
+  <div class="py-3 text-center">
+    <span class="font-bold" *ngIf="fileName">Filnavn: </span>
+    <span>{{ fileName }}</span>
+  </div>
+
+  <!-- Diagram -->
+  <div class="mt-6 flex justify-center">
+    <div class="w-1/4">
       <canvas baseChart
-        [data]="chartData"
-        [options]="chartOptions"
-        [type]="'bar'">
+              [data]="chartData"
+              [options]="chartOptions"
+              [type]="'bar'">
       </canvas>
     </div>
   </div>
