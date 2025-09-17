@@ -9,21 +9,18 @@
     </label>
   </div>
 
-  <!-- skjult file input -->
+  <!-- File upload -->
   <input id="fileUpload" type="file" (change)="onFileChange($event)" accept=".xlsx, .xls" class="hidden" />
-
-  <!-- label som knap -->
   <label for="fileUpload"
-    class="cursor-pointer bg-blue-600 text-white px-4 py-2 rounded-lg shadow hover:bg-blue-700">
+         class="cursor-pointer bg-blue-600 text-white px-4 py-2 rounded-lg shadow hover:bg-blue-700">
     Upload Excel-fil
   </label>
-
   <div class="py-3 text-center">
     <span class="font-bold" *ngIf="fileName">Filnavn: </span>
     <span>{{ fileName }}</span>
   </div>
 
-  <!-- Diagram -->
+  <!-- Stakket søjle -->
   <div class="mt-6 flex justify-center">
     <div class="w-1/4">
       <canvas baseChart
@@ -33,4 +30,16 @@
       </canvas>
     </div>
   </div>
+
+  <!-- Pie charts -->
+<div class="flex gap-6 mt-6 justify-center">
+  <div *ngFor="let agreement of agreements" class="flex flex-col items-center w-1/6">
+    <h3 class="font-bold mb-1 text-sm text-center">{{ agreement.name }}</h3>
+    <canvas baseChart
+            [data]="chartDataPerAgreement[agreement.name]"
+            [options]="chartOptionsPie"
+            [type]="'pie'">
+    </canvas>
+  </div>
+</div>
 </div>
